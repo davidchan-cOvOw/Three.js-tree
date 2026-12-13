@@ -21,13 +21,107 @@
         <pre id="code-scroll"></pre>
       </aside>
 
+      <!-- Game HUD (top-center, shown during Starlight Wish game) -->
+      <header id="game-hud" class="hidden" aria-live="polite">
+        <div class="game-bar">
+          <div class="stat">
+            <span class="stat-label">星愿得分</span>
+            <span id="game-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-label">连击</span>
+            <span id="game-combo" class="stat-value combo-badge">×1</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat aurora-meter-wrap">
+            <span class="stat-label">极光蓄能</span>
+            <div class="aurora-track">
+              <div id="game-aurora-fill" class="aurora-fill"></div>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-label">倒计时</span>
+            <span id="game-timer" class="stat-value">60s</span>
+          </div>
+          <button id="btn-exit-game" class="hud-btn">结束</button>
+        </div>
+        <div class="game-hint">点击飘落的星愿流星与金色铃铛共鸣 · 也可随时轻触圣诞树彩球与树冠星</div>
+      </header>
+
+      <!-- Floating score popups -->
+      <div id="float-popups" aria-hidden="true"></div>
+
+      <!-- End-of-round Holiday Blessing & Score Summary -->
+      <section id="game-summary" class="hidden" aria-label="游戏结算">
+        <div class="summary-card">
+          <div class="summary-rank" id="summary-rank">S</div>
+          <h2 class="summary-title">星辉奏鸣 · 祈愿达成</h2>
+          <p class="summary-blessing" id="summary-blessing"></p>
+          <div class="summary-stats">
+            <div class="s-item">
+              <span>总得分</span>
+              <strong id="summary-score">0</strong>
+            </div>
+            <div class="s-item">
+              <span>捕获星愿</span>
+              <strong id="summary-stars">0</strong>
+            </div>
+            <div class="s-item">
+              <span>铃音共鸣</span>
+              <strong id="summary-resonances">0</strong>
+            </div>
+            <div class="s-item">
+              <span>最高连击</span>
+              <strong id="summary-combo">×1</strong>
+            </div>
+          </div>
+          <div class="summary-actions">
+            <button id="btn-play-again" class="hud-btn primary-btn">再奏一曲</button>
+            <button id="btn-close-summary" class="hud-btn">返回观赏</button>
+          </div>
+        </div>
+      </section>
+
       <!-- Calligraphic greeting below the tree -->
       <div id="greeting-overlay" aria-hidden="true">
         <span class="greeting-text">Merry Christmas</span>
       </div>
 
+      <!-- Top-right Webcam Hand-Gesture Control Panel -->
+      <aside id="gesture-panel" class="gesture-panel hidden" aria-label="摄像头手势控制">
+        <div class="gesture-head">
+          <span class="gesture-title">手势控制 · 聚散星尘</span>
+          <button id="btn-close-gesture" class="gesture-close" title="关闭手势控制">×</button>
+        </div>
+        <div class="gesture-preview-wrap">
+          <video id="gesture-video" playsinline muted class="hidden"></video>
+          <canvas id="gesture-canvas" width="208" height="156"></canvas>
+          <div id="gesture-badge" class="gesture-badge">等待启动…</div>
+        </div>
+        <div class="gesture-meter">
+          <span>聚合</span>
+          <div class="gesture-track">
+            <div id="gesture-meter-fill" class="gesture-fill"></div>
+          </div>
+          <span>散开</span>
+        </div>
+        <label class="gesture-sim">
+          <span>手动模拟</span>
+          <input id="gesture-sim-slider" type="range" min="0" max="1" step="0.01" value="0" />
+        </label>
+      </aside>
+
+      <!-- Subtle autoplay unlock prompt (auto-hides on first click/key) -->
+      <div id="audio-unlock-hint" class="audio-hint">轻触画面任意处开启极光圣诞音乐 ♪</div>
+
       <!-- Minimal floating playback & view controls -->
       <div id="hud-controls">
+        <button id="btn-gesture" class="hud-btn gesture-trigger" title="开启摄像头手势控制粒子聚散 (H)">手势聚散</button>
+        <button id="btn-start-game" class="hud-btn game-trigger" title="开启星愿互动小游戏 (G)">星愿互动</button>
+        <button id="btn-bgm" class="hud-btn active" title="开启/关闭背景音乐 (B)">音乐</button>
+        <button id="btn-mute" class="hud-btn active" title="开启/关闭全部声音 (M)">声音</button>
         <button id="btn-play" class="hud-btn" title="播放 / 暂停 (Space)">暂停</button>
         <button id="btn-replay" class="hud-btn" title="从头播放 (R)">重播</button>
         <div class="scrub-wrap">
