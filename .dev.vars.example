@@ -1,0 +1,15 @@
+# 本地调试（wrangler dev）使用的运行时变量，不会被部署到线上。
+# 复制为 .dev.vars 后按需修改：cp .dev.vars.example .dev.vars
+# .dev.vars 已被 .gitignore 忽略，可安全存放本地测试用的密钥。
+
+APP_ENV=development
+SITE_NAME=Aurora Particle Christmas Tree (local)
+ENABLE_GESTURE=true
+ASSET_CACHE_TTL=0
+
+# 允许跨域访问 /api/* 的来源，逗号分隔；留空 = 仅同源；* = 全部放行
+ALLOWED_ORIGINS=
+
+# 若后续接入需要密钥的服务（例如上报、AI 接口），在这里以大写变量名声明，
+# 线上用 `npx wrangler secret put <NAME>` 写入，切勿提交到仓库：
+# ANALYTICS_TOKEN=local-test-token

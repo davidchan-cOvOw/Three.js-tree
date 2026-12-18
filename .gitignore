@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.wrangler/
+.wrangler-dry-run/
+
+# 本地环境变量（含可能的密钥）
+.dev.vars
+.env
+.env.local
+.env.*.local
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

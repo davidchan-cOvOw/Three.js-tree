@@ -1,0 +1,54 @@
+/**
+ * Cloudflare Workers 部署配置（Static Assets + Worker 路由）
+ * 文档：https://developers.cloudflare.com/workers/static-assets/
+ *
+ * 说明：
+ * - `assets.directory` 指向 Vite 构建产物 dist/，静态资源由 Cloudflare 边缘直接命中，
+ *   只有 `run_worker_first` 匹配的路径（/api/*）才会进入 Worker 代码。
+ * - 这样首屏与 38MB 的 MediaPipe 资源不会经过 Worker 逻辑，保持原有性能表现。
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aurora-christmas-tree",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    // 仅 /api/* 交给 Worker；其余请求由边缘静态资源服务（更快、更省钱）
+    "run_worker_first": ["/api/*"]
+  },
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+
+  // 部署版本元信息，供 /api/health 返回当前 versionId
+  "version_metadata": {
+    "binding": "CF_VERSION_METADATA"
+  },
+
+  // 非敏感运行时变量（敏感值请用 wrangler secret put 或 Dashboard 配置）
+  "vars": {
+    "APP_ENV": "production",
+    "SITE_NAME": "Aurora Particle Christmas Tree",
+    "ENABLE_GESTURE": "true",
+    "ASSET_CACHE_TTL": "604800"
+  }
+
+  // ── 路由 / 自定义域名（按需取消注释，二选一即可）────────────────────────
+  // 方案 A：绑定自有域名（推荐，Cloudflare 自动签发并续期证书）
+  // "routes": [
+  //   { "pattern": "tree.example.com", "custom_domain": true }
+  // ],
+
+  // 方案 B：挂在已有域名的子路径（需要该域名已托管在 Cloudflare）
+  // "routes": [
+  //   { "pattern": "example.com/tree/*", "zone_name": "example.com" }
+  // ],
+}
